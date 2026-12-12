@@ -1,0 +1,89 @@
+# Chapter 1 Basics
+
+**What is a SQL?**
+- Databases [a collection of data]
+    - Relational DB 
+        - Stored in rows and columns
+    - Non Relation DB (not only SQL)
+        - unstructured data
+- Query [Is a request for data from a database, to perform various operations such as CREAT, READ, UPDATE, DELETE]
+- Databases can be run Locally or a Server
+    - Company Servers (on prem)
+    - Cloud Servers (serverless)
+
+**Intro**
+- Fact Tables
+    - Contains the core data for business analysis
+    - Measure and record business events (e.g., job postings)
+- Dimension Tables
+    - Describe attributes or dimensions of the data (e.g, skills, companies)
+    - Support filtering, grouping and labelling of facts in reports
+
+**Basic Keywords**
+**Best practice is to indent to keep things readable**
+
+**SELECT**
+```sql 
+SELECT * 
+FROM [Table] 
+```
+- Displays all columns from the table
+
+**SELECT [column1,column2]**
+```sql
+SELECT Title, Director
+FROM [Table]
+```
+- Displays multiple columns seperate by a comma
+
+**LIMIT**
+```sql
+SELECT Title, Director
+FROM [Table]
+LIMIT 5
+```
+- It will limit the amount of rows followed by the number you want
+
+**SELECT DISTINCT**
+```sql
+SELECT DISTINCT
+FROM [TABLE]
+```
+- Displays all the unique values
+
+**WHERE**
+```sql
+    WHERE 
+    job_title_short = 'Data Analyst'
+```
+- sets a condition for the query
+- Filter out the query and added after the FROM statement
+
+**-- Comments**
+- Uses 2 dashes (-) to comment and everything after will comment
+- Use cases include debugging 
+- A multi line comment example:
+```
+\* 
+Anything between these 
+2 syntaxes will be commented
+*/
+```
+
+**ORDER BY**
+```sql
+ORDER BY column1 [ASC|DESC]
+```
+- ORDER BY will always be last after every code
+- Can be sorted by ascending or descending
+
+**Order to write commands**
+```sql
+SELECT column1,column2, ...
+FROM table_name
+WHERE condtion
+GROUP BY column
+HAVING condition
+ORDER BY column1 [asc|desc]
+LIMIT number;
+```
