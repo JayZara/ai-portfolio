@@ -87,3 +87,193 @@ HAVING condition
 ORDER BY column1 [asc|desc]
 LIMIT number;
 ```
+
+Lukes Problem set 1
+
+## Practice Problem 1
+Get the unique (distinct) job locations in the `job_postings_fact` table. Order in alphabetical order (ascending order).
+
+```sql
+SELECT DISTINCT 
+    job_locations
+FROM
+    job_postings_fact
+ORDER BY job_locations ASC
+```
+
+## Practice Problem 2
+In the `job_postings_fact` table get the columns `job_id`, `job_title_short`, `job_location`, and `job_via` columns. And order it in ascending order by `job_location`.
+
+```sql
+SELECT
+    job_id, job_title_short, job_location, job_via
+FROM 
+    job_postings_fact
+ORDER BY
+    job_location ASC
+```
+
+## Practice Problem 3
+In the `job_postings_fact` table get the columns `job_id`, `job_title_short`, `job_location`, `job_via`, and `salary_year_avg` columns. And only look at rows where `job_title_short` is 'Data Engineer'.
+
+```sql
+SELECT
+    job_id, job_title_short, job_location, job_via, salary_year_avg
+FROM 
+    job_postings_fact
+WHERE
+    job_title_short = 'data engineer'
+
+```
+--------
+**<> and NOT**
+- simply means not equal to
+-For example:
+```sql
+WHERE
+    job_via <> 'via Ai-Jobs.net'
+```
+
+**>, >=, <, <=**
+- greater than and or equal to
+-less than and or equal to
+
+```sql
+WHERE
+    salary_year_avg > 10000
+```
+```sql
+WHERE
+    salary_year_avg < 10000
+```
+
+**AND**
+- AND only shows where ALL conditions are true
+- can have multiple conditions
+```sql
+SELECT
+    job_id, job_title_short, job_location, job_via, salary_year_avg
+FROM 
+    job_postings_fact
+WHERE
+    job_title_short = 'data engineer' 
+    AND salary_year_avg > 10000
+
+```
+
+**OR**
+- OR only shows record when *ANY of the condtions are true
+- Can have multiple OR conditions
+```sql
+SELECT
+    job_id, job_title_short, job_location, job_via, salary_year_avg
+FROM 
+    job_postings_fact
+WHERE
+    job_title_short = 'data engineer' 
+    OR salary_year_avg > 10000
+```
+
+**BETWEEN**
+- BETWEEN, gets values within a range
+- Alternative to using AND, <,>,
+```sql
+SELECT
+    job_id, job_title_short, job_location, job_via, salary_year_avg
+FROM 
+    job_postings_fact
+WHERE
+    salary_year_avg BETWEEN 10000 AND 20000
+```
+
+**IN**
+- IN, specify multiple values in a WHERE clause
+- Alternative to using OR operator
+```sql
+WHERE
+    job_title_short IN ('Data Analyst', 'Data Engineer', 
+    'Data Scientist')
+```
+-----
+## Practice Problem 1 (AND / OR)
+- Get job details for BOTH 'Data Analyst' or 'Business Analyst' positions
+  - For 'Data Analyst', I want jobs only > $100k
+  - For 'Business Analyst', I only want jobs > $70K
+- Only include jobs located in EITHER:
+  - 'Boston, MA'
+  - 'Anywhere' (i.e., Remote jobs)
+
+```sql
+SELECT
+    job_id, job_title_short, job_location, job_via, salary_year_avg
+FROM 
+    job_postings_fact
+WHERE
+    Job_Location IN ('Boston, MA' 'Anywhere') AND
+    (
+    (job_title_short = 'Data Analyst' AND salary_year_avg > 100000) OR
+    (job_title_short = 'Business Analyst' AND salary_year_avg > 70000)
+    )
+  ```
+  -----
+**Wildcards**
+  - Used to substitute one or more strings
+  - %, LIKE, _ all used in the WHERE clause
+**%**
+-  represents zero, one or more characters
+- example:
+```sql
+WHERE
+    job_title LIKE '%Analyst%'
+```
+```sql
+WHERE
+    job_title LIKE '%Business%Analyst%'
+```
+
+**_**
+- represents a single character
+- For example:
+```sql
+WHERE
+    job_title LIKE '%Business_Analyst%'
+```
+----
+## Wildcards
+
+## Practice Problem 1
+In the `company_dim` table find all company names that include 'Tech' immediately followed by any single character. Return the `name` column.
+```sql
+SELECT
+    name
+FROM
+    company_dim
+WHERE
+    name LIKE '%Tech_'
+```
+## Practice Problem 2
+Find all job postings in the `job_postings_fact` where the `job_title` is exactly "Engineer" and one character followed after the term. Get the `job_id`, `job_title`, and `job_posted_date`.
+```sql
+SELECT
+    job_id, 
+    job_title, 
+    job_posted_date
+FROM 
+    job_postings_fact
+WHERE
+    job_title LIKE '%Engineer_'
+```
+
+-----
+**AS**
+- rename a column in a table; a temporary name (alias)
+- makes column names more readable
+```sql
+SELECT
+    jpc.job_id AS job_title, 
+    jpc.job_location AS location,
+    jpc.job_via AS online_platform,
+    jpc.salary_year_avg AS Salary
+FROM 
+    job_postings_fact AS jpc
+```
