@@ -1,6 +1,6 @@
 # AI Portfolio – Jay
 
-Learning Python, SQL and AI to become a data analyst using AI.
+Relearning Python, SQL and AI in hopes of changing careers into Tech.
 
 ## Projects (due 31/01/2027)
 1. SQL job-market analysis – in progress soon
